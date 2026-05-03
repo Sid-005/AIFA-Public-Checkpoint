@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  /* Bloomberg Terminal Color Scheme */
+  --background: #000000;
+  --foreground: #ffffff;
+  --trading-dark: #000000;
+  --trading-darker: #0a0a0a;
+  --trading-border: #ff6600;
+  --trading-orange: #ff6600;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  background: var(--trading-dark);
+  color: var(--foreground);
+  font-family: var(--font-mono), "Monaco", "Menlo", "Ubuntu Mono", monospace;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Trading dashboard specific styles */
+.trading-font {
+  font-family: var(--font-mono), "Monaco", "Menlo", "Ubuntu Mono", monospace;
+}
+
+.trading-bg {
+  background: var(--trading-dark);
+}
+
+.trading-bg-darker {
+  background: var(--trading-darker);
+}
+
+.trading-border {
+  border-color: var(--trading-border);
+}
+
+/* Button cursor fix */
+button {
+  cursor: pointer;
+}
+
+/* Hide scrollbars but keep modern styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--trading-orange) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--trading-orange);
+  border-radius: 2px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--trading-orange);
+}
+
+/* Bloomberg Terminal Price Animation */
+/* Flash animation for price changes (up) - GREEN */
+@keyframes bloomberg-flash-up {
+  0% {
+    background-color: rgba(0, 255, 0, 0.4);
+    color: #00ff00;
+  }
+  50% {
+    background-color: rgba(0, 255, 0, 0.2);
+    color: #00ff00;
+  }
+  100% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+/* Flash animation for price changes (down) - RED */
+@keyframes bloomberg-flash-down {
+  0% {
+    background-color: rgba(255, 0, 0, 0.4);
+    color: #ff0000;
+  }
+  50% {
+    background-color: rgba(255, 0, 0, 0.2);
+    color: #ff0000;
+  }
+  100% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+.bloomberg-flash-up {
+  animation: bloomberg-flash-up 0.6s ease-out;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.bloomberg-flash-down {
+  animation: bloomberg-flash-down 0.6s ease-out;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+/* Rolling Number Animation - Vertical rolling like slot machine */
+@keyframes roll-digit {
+  0% {
+    transform: translateY(-300%);
+  }
+  20% {
+    transform: translateY(-250%);
+  }
+  40% {
+    transform: translateY(-150%);
+  }
+  60% {
+    transform: translateY(-50%);
+  }
+  80% {
+    transform: translateY(-20%);
+  }
+  90% {
+    transform: translateY(-5%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.rolling-digit {
+  animation: roll-digit 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  display: inline-block;
+  will-change: transform;
+}
